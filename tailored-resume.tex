@@ -1,0 +1,141 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=0.45in,top=0.35in,bottom=0.35in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\pagenumbering{gobble}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+
+\definecolor{linkblue}{RGB}{0,0,139}
+\hypersetup{colorlinks=true,urlcolor=linkblue}
+
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\small\bfseries}{}{0em}{}[\vspace{-3pt}\rule{\textwidth}{0.4pt}\vspace{-4pt}]
+\titlespacing*{\section}{0pt}{4pt}{4pt}
+
+\newcommand{\resumeItem}[1]{\item \small #1}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}
+  \item
+  \begin{tabularx}{\textwidth}{X r}
+    \small\textbf{#1} & \small #2 \\
+    \small\textit{#3} & \small\textit{#4} \\
+  \end{tabularx}
+  \vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-1pt}
+  \item
+  \begin{tabularx}{\textwidth}{X r}
+    \small\textbf{#1} & \small\textit{#2} \\
+  \end{tabularx}
+  \vspace{-6pt}
+}
+
+\newcommand{\listStart}{\begin{itemize}[leftmargin=0.12in,label={},itemsep=1pt,topsep=1pt]}
+\newcommand{\listEnd}{\end{itemize}\vspace{-2pt}}
+\newcommand{\bulletListStart}{\begin{itemize}[leftmargin=0.17in,label=\textbullet,itemsep=1pt,topsep=1pt]}
+\newcommand{\bulletListEnd}{\end{itemize}\vspace{-3pt}}
+
+\begin{document}
+
+\begin{center}
+  {\Large \textbf{Adrian Patrick}}\\[2pt]
+  {\small \textbf{Junior AI/ML Engineer}}\\[2pt]
+  {\small Bengaluru, Karnataka \;|\; +91-6363663766 \;|\; \href{mailto:adrianpat.work@gmail.com}{adrianpat.work@gmail.com} \;|\; \href{https://linkedin.com/in/adrianpatrick}{linkedin.com/in/adrianpatrick} \;|\; \href{https://github.com/adrian-patrick}{github.com/adrian-patrick}}
+\end{center}
+\vspace{-2pt}
+
+\section{Summary}
+\small{
+Junior AI/ML Engineer with hands-on experience building production-ready AI systems and troubleshooting complex technical issues. Currently supporting enterprise AI initiatives at HP through In Time Tec, with a proven ability to develop scalable solutions for real-world challenges. Passionate about creating tools that enhance developer productivity and operational efficiency through intelligent automation and observability.
+}
+\vspace{4pt}
+
+\section{Skills}
+\begin{itemize}[leftmargin=0.12in,label={},itemsep=0.5pt,topsep=1pt]
+  \small
+  \item \textbf{Languages}: Python (Advanced), SQL, Java, C
+  \item \textbf{ML \& Deep Learning}: PyTorch, TensorFlow, Scikit-learn, Transformers, CNNs
+  \item \textbf{Generative AI \& LLMs}: LangChain, LangGraph, Multi-Agent Systems, RAG, Prompt Engineering, Vector Databases
+  \item \textbf{MLOps \& Deployment}: Docker, FastAPI, REST APIs, Hugging Face Spaces, AWS
+  \item \textbf{Cloud \& DevOps}: Git, CI/CD, CloudOps, Observability Tools
+\end{itemize}
+\vspace{4pt}
+
+\section{Experience}
+\listStart
+
+  \resumeSubheading
+    {In Time Tec}{Bengaluru, India}
+    {Generative AI Intern}{Feb 2026 -- Present}
+    \bulletListStart
+      \resumeItem{Engineering production GenAI solutions for HP's enterprise AI initiative, focusing on troubleshooting complex system integrations and ensuring robust deployment pipelines.}
+      \resumeItem{Debugging and resolving production issues in LLM-based applications, including log analysis, root-cause identification, and implementing automated monitoring workflows.}
+      \resumeItem{Designing and maintaining AI-powered tools for log analysis and codebase navigation, improving developer productivity through intelligent automation.}
+    \bulletListEnd
+\vspace{5pt}
+
+  \resumeSubheading
+    {Freelance AI / Machine Learning Engineer}{Bengaluru, India}
+    {Independent Client Projects}{Jul 2025 -- Dec 2025}
+    \bulletListStart
+      \resumeItem{Developed production-grade AI systems for customer-facing applications, including a Gemini API-powered diet assistant with prompt engineering for reliable inference.}
+      \resumeItem{Built diabetes prediction pipeline with Docker deployment, achieving 92.5\% accuracy and 0.97 ROC-AUC, demonstrating expertise in model deployment and performance optimization.}
+      \resumeItem{Created automated testing frameworks and impact analysis tools for code changes, reducing manual effort in engineering workflows.}
+    \bulletListEnd
+
+\listEnd
+\vspace{4pt}
+
+\section{Projects}
+\listStart
+
+  \resumeProjectHeading
+    {RAG Systems Benchmark: n8n vs LangChain \href{https://github.com/Adrian-patrick/rag-n8n-vs-langchain}{\textbf{[GitHub]}}}{Jan 2026 -- Mar 2026}
+    \bulletListStart
+      \resumeItem{Built end-to-end RAG pipelines for PyTorch docs, comparing workflow-based (n8n) and code-first (LangChain) approaches for production use cases.}
+      \resumeItem{Designed evaluation framework benchmarking keyword recall and latency, enabling data-driven selection of RAG stacks for enterprise deployment.}
+    \bulletListEnd
+\vspace{5pt}
+
+  \resumeProjectHeading
+    {SimplyYou -- Indian Food Classification (FastAPI + Docker) \href{https://github.com/Adrian-patrick/project-simplyyou}{\textbf{[GitHub]}}}{Oct 2025 -- Nov 2025}
+    \bulletListStart
+      \resumeItem{Developed REST API for 25+ food classes with 3,750+ curated images, achieving 65\% latency reduction to 4.2 ms (238 FPS).}
+      \resumeItem{Containerized with Docker and deployed to Hugging Face Spaces, demonstrating expertise in scalable AI system deployment.}
+    \bulletList
+
+\listEnd
+\vspace{4pt}
+
+\section{Education}
+\listStart
+  \resumeSubheading
+    {Dayananda Sagar Academy of Technology and Management}{Bengaluru, India}
+    {B.E. Computer Science (Artificial Intelligence)}{2022 -- 2026}
+    \vspace{-1pt}
+    \begin{itemize}[leftmargin=0.17in,label=\textbullet,itemsep=0.5pt,topsep=1pt]
+      \resumeItem{\small \textbf{Coursework}: Deep Learning, NLP, MLOps, Data Structures}
+    \end{itemize}
+    \vspace{4pt}
+\listEnd
+
+\section{Honors}
+\begin{itemize}[leftmargin=0.17in,label=\textbullet,itemsep=0.5pt,topsep=1pt]
+  \small
+  \item \textbf{IEEE ML-Matrix Hackathon (2024)}: Top 12 Finalist (Top 1.2\%) for Multimodal AI system.
+  \item \textbf{Research Publication (Springer -- In Press)}: ``Multi-Dataset Conditional Text Generation for Emotion Augmentation in Sentiment Classification''; WCSC 2026, Bangkok.
+  \item \textbf{BCG GenAI Job Simulation (2026)}: Data extraction \& financial chatbot tasks. \href{https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/gabev3vXhuACr48eb_SKZxezskWgmFjRvj9_697b4628d45ca7bb76a0c27a_1771407327463_completion_certificate.pdf}{\textbf{[Certificate]}}
+  \item \textbf{DeepLearning.AI}: Deep Learning Specialization \href{https://coursera.org/verify/specialization/5Z29P9LGHNDE}{\textbf{[Certificate]}}; Machine Learning Specialization \href{https://coursera.org/verify/specialization/L70XX3VA1TF8}{\textbf{[Certificate]}}.
+\end{itemize}
+
+\end{document}

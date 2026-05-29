@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-powered resume tailoring tool. Generates ATS-optimized LaTeX resumes using local Ollama models." />
+  <title>ResumForge — AI Resume Tailor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-gradient"></div>
+  <div class="bg-grid"></div>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-content">
+      <div class="logo" id="logo-home" title="Go to editor">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <h1>Resum<span class="accent">Forge</span></h1>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-view="editor" id="nav-editor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Editor</span>
+        </button>
+        <button class="nav-btn" data-view="history" id="nav-history">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>History</span>
+          <span class="history-badge hidden" id="history-badge">0</span>
+        </button>
+      </nav>
+      <div class="model-status" id="model-status">
+        <div class="status-dot"></div>
+        <span id="model-name">Detecting model...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================ -->
+  <!-- EDITOR VIEW                      -->
+  <!-- ================================ -->
+  <main id="view-editor" class="view active">
+    <div class="container">
+      <!-- Step Indicator -->
+      <div class="steps-bar">
+        <div class="step active" data-step="1">
+          <div class="step-number">1</div>
+          <span>Inputs</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-step="2">
+          <div class="step-number">2</div>
+          <span>Generate</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-step="3">
+          <div class="step-number">3</div>
+          <span>Verify</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-step="4">
+          <div class="step-number">4</div>
+          <span>Get LaTeX</span>
+        </div>
+      </div>
+
+      <!-- Input Section -->
+      <section class="input-section" id="input-section">
+        <!-- Meta Inputs -->
+        <div class="meta-row">
+          <div class="meta-field">
+            <label for="company-input">Company Name</label>
+            <input type="text" id="company-input" placeholder="e.g., Google, Amazon, Stripe..." spellcheck="false" />
+          </div>
+          <div class="meta-field">
+            <label for="jobtitle-input">Job Title</label>
+            <input type="text" id="jobtitle-input" placeholder="e.g., Backend Engineer, AI Engineer..." spellcheck="false" />
+          </div>
+        </div>
+
+        <div class="input-grid">
+          <!-- Resume Input -->
+          <div class="input-card glass-card" id="resume-card">
+            <div class="card-header">
+              <div class="card-icon resume-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <h2>Base Profile (Saved)</h2>
+              <span class="char-count" id="resume-count">0 chars</span>
+            </div>
+            <textarea id="resume-input" placeholder="Paste your complete, original LaTeX resume here... (It will be saved automatically across sessions)" spellcheck="false"></textarea>
+          </div>
+
+          <!-- Job Description Input -->
+          <div class="input-card glass-card" id="jd-card">
+            <div class="card-header">
+              <div class="card-icon jd-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+              </div>
+              <h2>Job Description</h2>
+              <span class="char-count" id="jd-count">0 chars</span>
+            </div>
+            <textarea id="jd-input" placeholder="Paste the target job description here...&#10;&#10;Include the full posting: title, responsibilities, requirements, qualifications, etc." spellcheck="false"></textarea>
+            <div class="queue-controls">
+              <button id="add-queue-btn" class="queue-btn" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add to Batch Queue
+              </button>
+            </div>
+            <div id="queue-list" class="queue-list">
+              <!-- Queued JDs will appear here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <div class="generate-section">
+          <div class="toggle-container" title="Runs a secondary generation pass to ensure 100% factual accuracy against original resume. Disabling this halves generation time.">
+            <label class="switch">
+              <input type="checkbox" id="verify-toggle" checked>
+              <span class="slider round"></span>
+            </label>
+            <span class="toggle-label">Strict Verification (Slower)</span>
+          </div>
+          <button id="generate-btn" class="generate-btn" disabled>
+            <span class="btn-content">
+              <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span class="btn-text" id="generate-btn-text">Forge Queue</span>
+            </span>
+            <span class="btn-loading">
+              <div class="spinner"></div>
+              <span>Forging...</span>
+            </span>
+          </button>
+          <p class="generate-hint">
+            <kbd>Ctrl+Enter</kbd> to generate • <kbd>Esc</kbd> to cancel • Powered by local Ollama
+          </p>
+        </div>
+      </section>
+
+      <!-- Output Section -->
+      <section class="output-section hidden" id="output-section">
+        <div class="output-card glass-card">
+          <div class="output-header">
+            <div class="output-title">
+              <div class="card-icon output-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </div>
+              <h2>Tailored LaTeX Resume</h2>
+              <span class="validation-badge" id="validation-badge"></span>
+            </div>
+            <div class="output-actions">
+              <button id="copy-btn" class="action-btn" title="Copy to clipboard">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Copy</span>
+              </button>
+              <button id="download-btn" class="action-btn" title="Download .tex file">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Download .tex</span>
+              </button>
+              <button id="new-btn" class="action-btn" title="Start new tailoring">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="1 4 1 10 7 10"/>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                </svg>
+                <span>New</span>
+              </button>
+            </div>
+          </div>
+          <div class="output-body">
+            <div class="progress-bar" id="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="stream-status" id="stream-status">
+              <div class="pulse-dot"></div>
+              <div class="stream-status-content">
+                <div id="stream-status-text">Generating tailored resume...</div>
+                <div id="stream-thought" class="stream-thought"></div>
+              </div>
+            </div>
+            <!-- Validation Errors -->
+            <div class="validation-panel hidden" id="validation-panel">
+              <div class="validation-header">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>LaTeX Validation Issues</span>
+                <button class="validation-toggle" id="validation-toggle">Hide</button>
+              </div>
+              <ul class="validation-errors" id="validation-errors"></ul>
+            </div>
+            <pre id="latex-output"><code id="latex-code"></code></pre>
+          </div>
+          <div class="output-footer" id="output-footer">
+            <div class="stat">
+              <span class="stat-label">Tokens</span>
+              <span class="stat-value" id="token-count">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Time</span>
+              <span class="stat-value" id="gen-time">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Model</span>
+              <span class="stat-value" id="gen-model">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Validation</span>
+              <span class="stat-value" id="gen-validation">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================================ -->
+  <!-- HISTORY VIEW                     -->
+  <!-- ================================ -->
+  <main id="view-history" class="view">
+    <div class="container">
+      <div class="history-header">
+        <h2 class="section-title">Generation History</h2>
+        <div class="history-actions-top">
+          <button id="export-history-btn" class="action-btn" title="Export all history as JSON">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export All</span>
+          </button>
+          <button id="clear-history-btn" class="action-btn danger" title="Delete all history">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>Clear All</span>
+          </button>
+        </div>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="empty-state" id="empty-history">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <h3>No generations yet</h3>
+          <p>Your tailored resumes will appear here after each generation run.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================================ -->
+  <!-- HISTORY DETAIL MODAL             -->
+  <!-- ================================ -->
+  <div class="modal-overlay hidden" id="history-modal">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="modal-title">Generation Detail</h2>
+          <span class="modal-meta" id="modal-meta"></span>
+        </div>
+        <button class="modal-close" id="modal-close" title="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-tab="latex">LaTeX Code</button>
+          <button class="modal-tab" data-tab="jd">Job Description</button>
+          <button class="modal-tab" data-tab="resume">Original Resume</button>
+        </div>
+        <div class="modal-tab-content" id="modal-tab-content">
+          <pre><code id="modal-code"></code></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-copy" class="action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+        <button id="modal-download" class="action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download .tex</span>
+        </button>
+        <button id="modal-delete" class="action-btn danger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script src="latex-validator.js"></script>
+  <script src="history-store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
